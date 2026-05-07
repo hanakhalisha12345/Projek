@@ -4,25 +4,26 @@ import pandas as pd       # untuk data (grafik)
 
 # ================= CONFIG =================
 st.set_page_config(             # Mengatur konfigurasi dasar halaman Streamlit
-    page_title="Sales Predict", # Judul yang muncul di tab browser
-    layout="wide"               # Judul yang muncul di tab browser
+    page_title="Sales Predict", # Membuat judul yang muncul di tab browser
+    layout="wide"               # Judul muncul di tab browser
 )
 
+# ================= CSS =================
 # ================= CSS =================
 st.markdown("""
 <style>
 
 /* ================= BACKGROUND ================= */
-.stApp { /* Mengatur background utama aplikasi Streamlit */
+.stApp {
     background-color: #DAE4F3 !important;
 }
 
-section[data-testid="stSidebar"] { /* Mengatur background sidebar (bagian kiri) */
+section[data-testid="stSidebar"] {
     background-color: #FFFFFF !important; 
 }
 
 /* ================= SEMUA TEKS HITAM ================= */
-html, body, .stApp,   /* Mengatur semua teks menjadi warna hitam */
+html, body, .stApp,
 p, span, label, div,
 h1, h2, h3, h4, h5, h6,
 li, a, strong, b, em, i, small,
@@ -32,41 +33,41 @@ li, a, strong, b, em, i, small,
 }
 
 /* ================= JUDUL ================= */
-h1, h2, h3 { /* Mengatur tampilan judul (h1, h2, h3) */
-    border-bottom: 2px solid #808080;  /* Membuat garis bawah abu-abu sebagai pembatas */
-    padding-bottom: 6px;    /* Jarak antara teks dan garis bawah */
-    margin-bottom: 12px;       /* Jarak ke elemen di bawahnya */
+h1, h2, h3 {
+    border-bottom: 2px solid #808080;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
 }
 
 /* ================= CARD ================= */
 .card {
     background: #FFFFFF;
-    padding: 20px;    /* Jarak isi ke tepi dalam card */
-    border-radius: 16px;    /* Sudut card dibuat membulat */
-    box-shadow: 0 6px 15px rgba(0,0,0,0.08); /* Bayangan halus agar terlihat floating */
-    transition: 0.3s;   /* Animasi halus saat hover */
-    border: 1px solid #DDDDDD;    /* Garis tipis di pinggir card */
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    border: 1px solid #DDDDDD;
 }
 
 .card:hover {
-    transform: translateY(-4px);     /* Card naik sedikit ke atas */
+    transform: translateY(-4px);
 }
 
 /* ================= DROPDOWN ================= */
 div[data-baseweb="select"] > div {
-    background-color: #9099ED !important;  /* Warna background dropdown (ungu soft) */
-    border: 1px solid #9099ED !important;    /* Border dibuat sama dengan background */
-    border-radius: 10px !important;   /* Sudut membulat */
-    color: black !important;     /* Warna teks di dalam kotak */
+    background-color: #9099ED !important;
+    border: 1px solid #9099ED !important;
+    border-radius: 10px !important;
+    color: black !important;
 }
 
 div[data-baseweb="select"] span {
-    color: black !important;    /* Warna teks jadi hitam */
-    font-weight: 500 !important;   /* Sedikit lebih tebal agar jelas */
+    color: black !important;
+    font-weight: 500 !important;
 }
 
 div[data-baseweb="popover"] ul {
-    background-color: #9099ED !important;   /* Warna list dropdown */
+    background-color: #9099ED !important;
 }
 
 div[data-baseweb="popover"] li {
@@ -75,7 +76,7 @@ div[data-baseweb="popover"] li {
 }
 
 div[data-baseweb="popover"] li:hover {
-    background-color: #7F88E0 !important;   /* Warna sedikit lebih gelap saat hover */
+    background-color: #7F88E0 !important;
 }
 
 div[data-baseweb="popover"] li[aria-selected="true"] {
@@ -84,17 +85,16 @@ div[data-baseweb="popover"] li[aria-selected="true"] {
 
 /* ================= BUTTON ================= */
 .stButton > button {
-    background-color: #9099ED !important;  /* Warna background tombol (ungu soft) */
+    background-color: #9099ED !important;
     color: #000000 !important;
-    border-radius: 10px;    /* Sudut tombol membulat */
-    font-weight: bold;    /* Teks dibuat tebal */
-    padding: 10px 20px;    /* Ukuran dalam tombol (atas-bawah & kiri-kanan) */
-    border: none;     /* Menghilangkan border default */
+    border-radius: 10px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
 }
 
 .stButton > button:hover {
-    background-color: #7F88E0 !important;   /* Warna sedikit lebih gelap saat hover */
-}
+    background-color: #7F88E0 !important;
 }
 
 /* ================= PROGRESS ================= */
@@ -105,40 +105,64 @@ div[data-baseweb="popover"] li[aria-selected="true"] {
 /* ================= METRIC ================= */
 [data-testid="stMetricLabel"] > div,
 [data-testid="stMetricValue"] > div {
-    color: #000000 !important;    /* Warna teks metric jadi hitam */
+    color: #000000 !important;
 }
 
 /* ================= ALERT ================= */
 .stAlert > div {
-    color: #000000 !important;    /* Memastikan teks alert tetap hitam */
+    color: #000000 !important;
 }
 
-/* ================= SIDEBAR CLEAN ================= */  /* Menghapus background dan efek kotak pada isi sidebar */
+/* ================= SIDEBAR CLEAN ================= */
 section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"]{
-    background: transparent !important; /* Hilangkan background */
-    box-shadow: none !important;   /* Hilangkan bayangan */
-    border: none !important;   /* Hilangkan border */
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
 }
 
 section[data-testid="stSidebar"] .block-container{
-    padding-top: 1rem !important;     /* Memberi sedikit jarak dari atas */
+    padding-top: 1rem !important;
 }
 
 /* ================= LINK BUTTON ================= */
 .stLinkButton > a {
-    background: #9099ED !important;   /* Warna background tombol */
-    color: white !important;    /* Warna teks tombol */
-    border-radius: 12px !important;    /* Sudut membulat */
-    padding: 12px 18px !important;     /* Ukuran tombol */
-    font-weight: bold !important;    /* Teks tebal */
-    border: none !important;    /* Hilangkan border default */
-    text-decoration: none !important;   /* Hilangkan garis bawah link */
-    box-shadow: 0 6px 14px rgba(0,0,0,0.08);   /* Bayangan halus */
+    background: #9099ED !important;
+    color: white !important;
+    border-radius: 12px !important;
+    padding: 12px 18px !important;
+    font-weight: bold !important;
+    border: none !important;
+    text-decoration: none !important;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
 }
 
-.stLinkButton > a:hover {  /* Efek saat tombol disentuh (hover) */
-    background: #7F88E0 !important;  /* Warna lebih gelap saat hover */
-    color: white !important;     /* Tetap putih saat hover */
+.stLinkButton > a:hover {
+    background: #7F88E0 !important;
+    color: white !important;
+}
+
+/* ================= CODE BLOCK ================= */
+pre {
+    background-color: #E8ECFF !important;
+    border-radius: 12px !important;
+    border: 1px solid #C9D0FF !important;
+    padding: 14px !important;
+}
+
+pre code {
+    color: #000000 !important;
+    background-color: transparent !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+}
+
+/* ================= SYNTAX COLOR ================= */
+code span {
+    color: #000000 !important;
+}
+
+.stCodeBlock {
+    border-radius: 12px !important;
 }
 
 </style>
@@ -188,7 +212,7 @@ with st.sidebar:
     </style>
     """, unsafe_allow_html=True)
  # ================= LOGO =================
-    st.image("logo projek.png", use_container_width=True)    # Menampilkan gambar logo dan menyesuaikan lebar dengan sidebar
+    st.image("logo projek.png", use_container_width=True)    
 
  # ================= JUDUL APP =================
     st.markdown("""           
@@ -212,7 +236,7 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
     c1, c2 = st.columns(2)    # Membuat 2 kolom untuk menampilkan angka statistik
-    c1.metric("Data", "12,330")    
+    c1.metric("Data", "12,330")   
     c2.metric("Beli", "15.5%")      
 
  # ================= BOX TUJUAN =================
@@ -241,7 +265,7 @@ with col_logo:
     st.image("logo_smk-removebg-preview.png", width=80) # Menampilkan logo kecil di samping kanan
 
 # ================= TABS =================
-tab1, tab2, tab3, tab4 = st.tabs(["Prediksi", "Informasi", "About", "Jupyter"]) 
+tab1, tab2, tab3, tab4 = st.tabs(["Prediksi", "Informasi", "About", "Jupyter"]) # Membuat 3 tab navigasi
 
 # ================= TAB 1 =================
 with tab1:
@@ -284,7 +308,7 @@ with tab1:
     st.markdown("<h3 style='border:none;'>Profil & Konteks</h3>", unsafe_allow_html=True)
 
     c6, c7 = st.columns(2)
-    with c6:     # Apakah mendekati hari spesial (promo, dll)
+    with c6:     
         hari_spesial = st.slider("Hari Spesial", 0.0, 1.0, 0.0)
 
     with c7:     # Pilihan bulan kunjungan
@@ -334,6 +358,7 @@ with tab1:
 import streamlit as st
 import pandas as pd
 
+# Pastikan variabel tab2 sudah didefinisikan sebelumnya
 with tab2:
     st.markdown("## 📊 Informasi Dataset")
     st.markdown("<br>", unsafe_allow_html=True)
@@ -536,63 +561,482 @@ perilaku pengunjung pada website e-commerce.</p>
         
 # ================= TAB 4 (Jupyter Notebook) =================
 with tab4:
-    st.markdown("## 📓 Jupyter Notebook Analysis")
-    st.info("Bagian ini menampilkan langkah-langkah analisis data dan pembuatan model dari file .ipynb")
 
-    try:
-        import nbformat   # nbformat digunakan untuk membaca dan menulis format file Jupyter Notebook (.ipynb)
-        from nbconvert import HTMLExporter    # HTMLExporter adalah alat dari library nbconvert untuk mengubah file notebook menjadi format HTML
-        import os    # os digunakan untuk mengecek ketersediaan file di dalam sistem folder
+    st.markdown("## 📓 Jupyter Notebook")
+    st.markdown("Berikut isi analisis dari Jupyter Notebook beserta outputnya.")
 
-        # Menentukan lokasi file notebook yang ingin ditampilkan
-        notebook_path = 'online_shope.ipynb'
+    import pandas as pd
+    import matplotlib.pyplot as plt
+    import io
 
-        # Mengecek apakah file 'online_shope.ipynb' ada di folder yang sama dengan skrip ini
-        if os.path.exists(notebook_path):  
-            #untuk membaca file nya
-            with open(notebook_path, 'r', encoding='utf-8') as f:
-                #untuk membaca isi file jupyter nya
-                nbook = nbformat.read(f, as_version=4)
-                
-            # menganalisis objek ke html nya
-            html_exporter = HTMLExporter()
-            #mengatur tampilan output
-            html_exporter.template_name = 'classic' # Layout klasik jupyter
-            
-            # Proses konversi: 'body' berisi kode HTML, 'resources' berisi data pendukung (gambar, dsb)
-            (body, resources) = html_exporter.from_notebook_node(nbook)
-            
-            # Menampilkan HTML di Streamlit
-            st.markdown("""
-            <style>
-                .notebook-container {
-                    background-color: white;
-                    padding: 10px;
-                    border-radius: 10px;
-                    border: 1px solid #ddd;
-                    max-height: 800px;
-                    overflow-y: auto;
-                }
-            </style>
-            """, unsafe_allow_html=True)
-            
-            st.components.v1.html(body, height=800, scrolling=True)
-            
-            # Tombol download untuk file notebook-nya
-            with open(notebook_path, "rb") as file:
-                st.download_button(
-                    label="📥 Download Notebook (.ipynb)",
-                    data=file,
-                    file_name="online_shope.ipynb",
-                    mime="application/x-ipynb+json"
-                )
-        else:
-            st.error(f"File `{notebook_path}` tidak ditemukan. Pastikan file berada di folder yang sama dengan skrip ini.")
-            
-    except ImportError:
-        st.warning("Pustaka `nbformat` atau `nbconvert` belum terinstall. Jalankan `pip install nbformat nbconvert` untuk mengaktifkan fitur ini.")
-    except Exception as e:
-        st.error(f"Terjadi kesalahan saat memuat notebook: {e}")
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.tree import DecisionTreeClassifier
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+    from sklearn.preprocessing import StandardScaler, OneHotEncoder
+    from sklearn.pipeline import Pipeline
+    from sklearn.compose import ColumnTransformer
 
+    # ================= LOAD DATASET =================
+    df = pd.read_csv("dataset_online_shope.csv")
 
-    st.markdown('<div class="footer">©2026 - Dibuat dengan ❤️ oleh Hana Khalisha menggunakan Streamlit &amp; Scikit-Learn</div>', unsafe_allow_html=True)
+    st.markdown("---")
+
+    # ── 1. Load Dataset ─────────────────────────────
+    st.markdown("### 1. Load Dataset")
+
+    st.code("""
+import pandas as pd
+
+df = pd.read_csv("dataset_online_shope.csv")
+df
+""", language="python")
+
+    st.markdown("**Output:**")
+    st.dataframe(df)
+
+    st.markdown("---")
+
+    # ── 2. df.head() ────────────────────────────────
+    st.markdown("### 2. Lima Data Pertama")
+
+    st.code("df.head()", language="python")
+
+    st.markdown("**Output:**")
+    st.dataframe(df.head())
+
+    st.markdown("---")
+
+    # ── 3. df.shape ─────────────────────────────────
+    st.markdown("### 3. Bentuk Dataset")
+
+    st.code("df.shape", language="python")
+
+    st.markdown("**Output:**")
+    st.write(df.shape)
+
+    st.markdown("---")
+
+    # ── 4. df.columns ───────────────────────────────
+    st.markdown("### 4. Nama Kolom")
+
+    st.code("df.columns", language="python")
+
+    st.markdown("**Output:**")
+    st.write(df.columns.tolist())
+
+    st.markdown("---")
+
+    # ── 5. df.dtypes ────────────────────────────────
+    st.markdown("### 5. Tipe Data")
+
+    st.code("df.dtypes", language="python")
+
+    st.markdown("**Output:**")
+    st.write(df.dtypes)
+
+    st.markdown("---")
+
+    # ── 6. df.info() ────────────────────────────────
+    st.markdown("### 6. Informasi Dataset")
+
+    st.code("df.info()", language="python")
+
+    st.markdown("**Output:**")
+
+    buffer = io.StringIO()
+    df.info(buf=buffer)
+
+    st.text(buffer.getvalue())
+
+    st.markdown("---")
+
+    # ── 7. df.describe() ────────────────────────────
+    st.markdown("### 7. Statistik Deskriptif")
+
+    st.code("df.describe()", language="python")
+
+    st.markdown("**Output:**")
+    st.dataframe(df.describe())
+
+    st.markdown("---")
+
+    # ── 8. Missing Value ────────────────────────────
+    st.markdown("### 8. Cek Missing Value")
+
+    st.code("df.isna().sum()", language="python")
+
+    st.markdown("**Output:**")
+    st.write(df.isna().sum())
+
+    st.markdown("---")
+
+    # ── 9. df.tail() ────────────────────────────────
+    st.markdown("### 9. Lima Data Terakhir")
+
+    st.code("df.tail()", language="python")
+
+    st.markdown("**Output:**")
+    st.dataframe(df.tail())
+
+    st.markdown("---")
+
+    # ── 10. Distribusi Membeli ──────────────────────
+    st.markdown("### 10. Distribusi Target")
+
+    st.code("""df["Membeli"].value_counts()""", language="python")
+
+    st.markdown("**Output:**")
+    st.write(df["Membeli"].value_counts())
+
+    st.markdown("---")
+
+    # ── 11. Distribusi Bulan ────────────────────────
+    st.markdown("### 11. Distribusi Bulan")
+
+    st.code("""df["Bulan"].value_counts()""", language="python")
+
+    st.markdown("**Output:**")
+    st.write(df["Bulan"].value_counts())
+
+    st.markdown("---")
+
+    # ── 12. Distribusi Tipe Pengunjung ──────────────
+    st.markdown("### 12. Distribusi Tipe Pengunjung")
+
+    st.code("""df["Tipe_Pengunjung"].value_counts()""", language="python")
+
+    st.markdown("**Output:**")
+    st.write(df["Tipe_Pengunjung"].value_counts())
+
+    st.markdown("---")
+
+    # ── 13. Distribusi Browser ──────────────────────
+    st.markdown("### 13. Distribusi Browser")
+
+    st.code("""df["Browser"].value_counts()""", language="python")
+
+    st.markdown("**Output:**")
+    st.write(df["Browser"].value_counts())
+
+    st.markdown("---")
+
+    # ── 14. Scatter Plot ────────────────────────────
+    st.markdown("### 14. Scatter Plot")
+
+    st.code("""
+import matplotlib.pyplot as plt
+
+membeli = df[df["Membeli"] == True]
+tidak_membeli = df[df["Membeli"] == False]
+
+plt.figure(figsize=(6,5))
+
+plt.scatter(
+    membeli["Durasi_Produk"],
+    membeli["Nilai_Halaman"],
+    color="green"
+)
+
+plt.scatter(
+    tidak_membeli["Durasi_Produk"],
+    tidak_membeli["Nilai_Halaman"],
+    color="red"
+)
+
+plt.show()
+""", language="python")
+
+    st.markdown("**Output:**")
+
+    membeli_df = df[df["Membeli"] == True]
+    tidak_df = df[df["Membeli"] == False]
+
+    fig, ax = plt.subplots(figsize=(6,5))
+
+    ax.scatter(
+        membeli_df["Durasi_Produk"],
+        membeli_df["Nilai_Halaman"],
+        color="green",
+        label="Membeli"
+    )
+
+    ax.scatter(
+        tidak_df["Durasi_Produk"],
+        tidak_df["Nilai_Halaman"],
+        color="red",
+        label="Tidak Membeli"
+    )
+
+    ax.legend()
+
+    st.pyplot(fig)
+
+    st.markdown("---")
+
+    # ================= PREPROCESSING =================
+    X = df.drop("Membeli", axis=1)
+    y = df["Membeli"]
+
+    numeric_columns = [
+        "Halaman_Administrasi",
+        "Durasi_Administrasi",
+        "Halaman_Informasi",
+        "Durasi_Informasi",
+        "Halaman_Produk",
+        "Durasi_Produk",
+        "Tingkat_Bounce",
+        "Tingkat_Keluar",
+        "Nilai_Halaman",
+        "Hari_Spesial"
+    ]
+
+    categorical_columns = [
+        "Bulan",
+        "Sistem_Operasi",
+        "Browser",
+        "Wilayah",
+        "Jenis_Traffic",
+        "Tipe_Pengunjung",
+        "Akhir_Pekan"
+    ]
+
+    preprocessing = ColumnTransformer(
+        transformers=[
+            ("scaler", StandardScaler(), numeric_columns),
+            ("ohe", OneHotEncoder(), categorical_columns),
+        ]
+    )
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=0.2,
+        random_state=42
+    )
+
+    # ── 15. Logistic Regression ─────────────────────
+    st.markdown("## 15. Logistic Regression")
+
+    st.code("""
+from sklearn.linear_model import LogisticRegression
+
+model_lr = Pipeline(
+    steps=[
+        ("preprocessing", preprocessing),
+        ("model", LogisticRegression(max_iter=1000)),
+    ]
+)
+
+model_lr.fit(X_train, y_train)
+
+y_pred_lr = model_lr.predict(X_test)
+
+print("Accuracy :", accuracy_score(y_test, y_pred_lr))
+print("\\nClassification Report :\\n", classification_report(y_test, y_pred_lr))
+print("\\nConfusion Matrix :\\n", confusion_matrix(y_test, y_pred_lr))
+""", language="python")
+
+    model_lr = Pipeline(
+        steps=[
+            ("preprocessing", preprocessing),
+            ("model", LogisticRegression(max_iter=1000)),
+        ]
+    )
+
+    model_lr.fit(X_train, y_train)
+
+    y_pred_lr = model_lr.predict(X_test)
+
+    st.text(
+        f"Accuracy : {accuracy_score(y_test, y_pred_lr):.4f}\n\n"
+        f"Classification Report :\n{classification_report(y_test, y_pred_lr)}\n"
+        f"Confusion Matrix :\n{confusion_matrix(y_test, y_pred_lr)}"
+    )
+
+    st.markdown("---")
+
+    # ── 16. Decision Tree ───────────────────────────
+    st.markdown("## 16. Decision Tree")
+
+    st.code("""
+from sklearn.tree import DecisionTreeClassifier
+
+model_dt = Pipeline(
+    steps=[
+        ("preprocessing", preprocessing),
+        ("model", DecisionTreeClassifier(
+            max_depth=5,
+            min_samples_split=5,
+            random_state=42
+        )),
+    ]
+)
+
+model_dt.fit(X_train, y_train)
+
+y_pred_dt = model_dt.predict(X_test)
+
+print("Accuracy :", accuracy_score(y_test, y_pred_dt))
+print("\\nClassification Report :\\n", classification_report(y_test, y_pred_dt))
+print("\\nConfusion Matrix :\\n", confusion_matrix(y_test, y_pred_dt))
+""", language="python")
+
+    model_dt = Pipeline(
+        steps=[
+            ("preprocessing", preprocessing),
+            ("model", DecisionTreeClassifier(
+                max_depth=5,
+                min_samples_split=5,
+                random_state=42
+            )),
+        ]
+    )
+
+    model_dt.fit(X_train, y_train)
+
+    y_pred_dt = model_dt.predict(X_test)
+
+    st.text(
+        f"Accuracy : {accuracy_score(y_test, y_pred_dt):.4f}\n\n"
+        f"Classification Report :\n{classification_report(y_test, y_pred_dt)}\n"
+        f"Confusion Matrix :\n{confusion_matrix(y_test, y_pred_dt)}"
+    )
+
+    st.markdown("---")
+
+    # ── 17. Random Forest ───────────────────────────
+    st.markdown("## 17. Random Forest")
+
+    st.code("""
+from sklearn.ensemble import RandomForestClassifier
+
+model_rf = Pipeline(
+    steps=[
+        ("preprocessing", preprocessing),
+        ("model", RandomForestClassifier(
+            n_estimators=100,
+            max_depth=7,
+            random_state=42
+        )),
+    ]
+)
+
+model_rf.fit(X_train, y_train)
+
+y_pred_rf = model_rf.predict(X_test)
+
+print("Accuracy :", accuracy_score(y_test, y_pred_rf))
+print("\\nClassification Report :\\n", classification_report(y_test, y_pred_rf))
+print("\\nConfusion Matrix :\\n", confusion_matrix(y_test, y_pred_rf))
+""", language="python")
+
+    model_rf = Pipeline(
+        steps=[
+            ("preprocessing", preprocessing),
+            ("model", RandomForestClassifier(
+                n_estimators=100,
+                max_depth=7,
+                random_state=42
+            )),
+        ]
+    )
+
+    model_rf.fit(X_train, y_train)
+
+    y_pred_rf = model_rf.predict(X_test)
+
+    st.text(
+        f"Accuracy : {accuracy_score(y_test, y_pred_rf):.4f}\n\n"
+        f"Classification Report :\n{classification_report(y_test, y_pred_rf)}\n"
+        f"Confusion Matrix :\n{confusion_matrix(y_test, y_pred_rf)}"
+    )
+
+    st.markdown("---")
+
+    # ── 18. Prediksi Data Baru ──────────────────────
+    st.markdown("### 18. Prediksi Data Baru")
+
+    st.code("""
+data_baru = pd.DataFrame([
+    [3,120,0,0,10,300,0.02,0.05,5.0,0,
+     "May",2,1,1,2,"Returning_Visitor",False]
+], columns=[
+    "Halaman_Administrasi",
+    "Durasi_Administrasi",
+    "Halaman_Informasi",
+    "Durasi_Informasi",
+    "Halaman_Produk",
+    "Durasi_Produk",
+    "Tingkat_Bounce",
+    "Tingkat_Keluar",
+    "Nilai_Halaman",
+    "Hari_Spesial",
+    "Bulan",
+    "Sistem_Operasi",
+    "Browser",
+    "Wilayah",
+    "Jenis_Traffic",
+    "Tipe_Pengunjung",
+    "Akhir_Pekan"
+])
+
+prediksi = model_lr.predict(data_baru)[0]
+
+presentase = max(
+    model_lr.predict_proba(data_baru)[0]
+)
+
+print(prediksi)
+print(presentase)
+""", language="python")
+
+    st.markdown("**Output:**")
+
+    data_baru = pd.DataFrame([
+        [3,120,0,0,10,300,0.02,0.05,5.0,0,
+         "May",2,1,1,2,"Returning_Visitor",False]
+    ], columns=[
+        "Halaman_Administrasi",
+        "Durasi_Administrasi",
+        "Halaman_Informasi",
+        "Durasi_Informasi",
+        "Halaman_Produk",
+        "Durasi_Produk",
+        "Tingkat_Bounce",
+        "Tingkat_Keluar",
+        "Nilai_Halaman",
+        "Hari_Spesial",
+        "Bulan",
+        "Sistem_Operasi",
+        "Browser",
+        "Wilayah",
+        "Jenis_Traffic",
+        "Tipe_Pengunjung",
+        "Akhir_Pekan"
+    ])
+
+    prediksi = model_lr.predict(data_baru)[0]
+
+    presentase = max(
+        model_lr.predict_proba(data_baru)[0]
+    )
+
+    st.success(
+        f"Prediksi : {prediksi} | "
+        f"Keyakinan : {presentase*100:.2f}%"
+    )
+    # ── 19. Export Model ────────────────────────────
+    st.markdown("### 19. Export Model")
+
+    st.code("""
+import joblib
+
+joblib.dump(model_lr, "model_online_shoppers.joblib")
+""", language="python")
+
+    st.markdown("**Output:**")
+
+    # Bagian ini menampilkan list murni dalam format code block agar background-nya hitam
+    st.code("['model_online_shoppers.joblib']")
