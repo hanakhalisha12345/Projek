@@ -22,7 +22,7 @@ section[data-testid="stSidebar"] { /* Mengatur background sidebar (bagian kiri) 
 }
 
 /* ================= SEMUA TEKS HITAM ================= */
-html, body, .stApp,   /* Mengatur semua teks di aplikasi menjadi warna hitam */
+html, body, .stApp,   /* Mengatur semua teks menjadi warna hitam */
 p, span, label, div,
 h1, h2, h3, h4, h5, h6,
 li, a, strong, b, em, i, small,
@@ -33,7 +33,7 @@ li, a, strong, b, em, i, small,
 
 /* ================= JUDUL ================= */
 h1, h2, h3 { /* Mengatur tampilan judul (h1, h2, h3) */
-    border-bottom: 2px solid #808080;  /* Garis bawah abu-abu sebagai pembatas */
+    border-bottom: 2px solid #808080;  /* Membuat garis bawah abu-abu sebagai pembatas */
     padding-bottom: 6px;    /* Jarak antara teks dan garis bawah */
     margin-bottom: 12px;       /* Jarak ke elemen di bawahnya */
 }
@@ -212,8 +212,8 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
     c1, c2 = st.columns(2)    # Membuat 2 kolom untuk menampilkan angka statistik
-    c1.metric("Data", "12,330")    # Menampilkan jumlah data
-    c2.metric("Beli", "15.5%")      # Menampilkan persentase pembelian
+    c1.metric("Data", "12,330")    
+    c2.metric("Beli", "15.5%")      
 
  # ================= BOX TUJUAN =================
     st.markdown("""
@@ -241,7 +241,7 @@ with col_logo:
     st.image("logo_smk-removebg-preview.png", width=80) # Menampilkan logo kecil di samping kanan
 
 # ================= TABS =================
-tab1, tab2, tab3, tab4 = st.tabs(["Prediksi", "Informasi", "About", "Jupyter"]) # Membuat 3 tab navigasi
+tab1, tab2, tab3, tab4 = st.tabs(["Prediksi", "Informasi", "About", "Jupyter"]) 
 
 # ================= TAB 1 =================
 with tab1:
@@ -334,7 +334,6 @@ with tab1:
 import streamlit as st
 import pandas as pd
 
-# Pastikan variabel tab2 sudah didefinisikan sebelumnya
 with tab2:
     st.markdown("## 📊 Informasi Dataset")
     st.markdown("<br>", unsafe_allow_html=True)
@@ -428,7 +427,6 @@ with tab2:
     try:
         df_preview = pd.read_csv('dataset_online_shope.csv')
         
-        # Teks ini akan otomatis berwarna #9099ED karena CSS 'code' di atas
         st.write("Menampilkan 100 data pertama dari `dataset_online_shope.csv` untuk referensi.")
         
         st.dataframe(df_preview.head(100), use_container_width=True)
